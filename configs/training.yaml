@@ -1,0 +1,59 @@
+era:
+  Run3_2024:
+    data_iso_file: "/vols/cms/khl216/hinvisible_QCD_reweighting/REAL/data_production_310326/Run3_2024/determination_region/QCD/data_iso.parquet"
+    data_aiso_file: "/vols/cms/khl216/hinvisible_QCD_reweighting/REAL/data_production_310326/Run3_2024/determination_region/QCD/data_aiso.parquet"
+    mc_iso_file: "/vols/cms/khl216/hinvisible_QCD_reweighting/REAL/data_production_310326/Run3_2024/determination_region/QCD/mc_iso.parquet"
+    mc_aiso_file: "/vols/cms/khl216/hinvisible_QCD_reweighting/REAL/data_production_310326/Run3_2024/determination_region/QCD/mc_aiso.parquet"
+output_dir: "/vols/cms/khl216/hinvisible_QCD_reweighting/REAL/outputs/310326_2024_low_MET_region_new2/QCD/"
+
+training:
+  global_variables:
+    - "ncleaned_inclusive_jec_Nominal_Jet"
+    - "VBF_jet_inclusive_jec_Nominal_Jet_1_pt"
+    - "VBF_jet_inclusive_jec_Nominal_Jet_1_eta"
+    - "VBF_jet_inclusive_jec_Nominal_Jet_2_pt"
+    - "VBF_jet_inclusive_jec_Nominal_Jet_2_eta"
+    - "VBF_jet_inclusive_jec_Nominal_dijet_mass"
+    - "VBF_jet_inclusive_jec_Nominal_dijet_deta"
+    - "cleaned_inclusive_jec_Nominal_Jet_pt_1"
+    - "cleaned_inclusive_jec_Nominal_Jet_pt_2"
+    - "cleaned_inclusive_jec_Nominal_Jet_pt_3"
+    - "cleaned_inclusive_jec_Nominal_Jet_pt_4"
+    - "cleaned_inclusive_jec_Nominal_Jet_eta_1"
+    - "cleaned_inclusive_jec_Nominal_Jet_eta_2"
+    - "cleaned_inclusive_jec_Nominal_Jet_eta_3"
+    - "cleaned_inclusive_jec_Nominal_Jet_eta_4"
+    - "cleaned_inclusive_jec_Nominal_Jet_mass_1"
+    - "cleaned_inclusive_jec_Nominal_Jet_mass_2"
+    - "cleaned_inclusive_jec_Nominal_Jet_mass_3"
+    - "cleaned_inclusive_jec_Nominal_Jet_mass_4"
+    - "cleaned_inclusive_jec_Nominal_Jet_area_1"
+    - "cleaned_inclusive_jec_Nominal_Jet_area_2"
+    - "cleaned_inclusive_jec_Nominal_Jet_area_3"
+    - "cleaned_inclusive_jec_Nominal_Jet_area_4"
+    - "cleaned_inclusive_jec_Nominal_Jet_chHEF_1"
+    - "cleaned_inclusive_jec_Nominal_Jet_chHEF_2"
+    - "cleaned_inclusive_jec_Nominal_Jet_chHEF_3"
+    - "cleaned_inclusive_jec_Nominal_Jet_chHEF_4"
+    - "cleaned_inclusive_jec_Nominal_Jet_neHEF_1"
+    - "cleaned_inclusive_jec_Nominal_Jet_neHEF_2"
+    - "cleaned_inclusive_jec_Nominal_Jet_neHEF_3"
+    - "cleaned_inclusive_jec_Nominal_Jet_neHEF_4"
+    - "cleaned_inclusive_jec_Nominal_Jet_chEmEF_1"
+    - "cleaned_inclusive_jec_Nominal_Jet_chEmEF_2"
+    - "cleaned_inclusive_jec_Nominal_Jet_chEmEF_3"
+    - "cleaned_inclusive_jec_Nominal_Jet_chEmEF_4"
+
+
+hyperparameters:
+  max_depth: [3, 10]
+  learning_rate: [0.01, 0.3]
+  subsample: [0.5, 1.0]
+  colsample_bytree: [0.5, 1.0]
+  min_child_weight: [1, 10]
+  reg_alpha: [1e-8, 1.0]
+  reg_lambda: [1e-8, 1.0]
+  n_trials: 50
+  n_jobs: 3
+  early_stopping_rounds: 20
+  num_boost_round: 10000

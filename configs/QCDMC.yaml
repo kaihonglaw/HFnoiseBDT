@@ -1,0 +1,30 @@
+input_folder: "/vols/cms/khl216/hinvisible_QCD_reweighting/REAL/data_production_220126/{era}/QCD/"
+input_files:
+  mc: "QCDJets_{era}.parquet"
+  data: ""
+output_dir: "/vols/cms/khl216/hinvisible_QCD_reweighting/REAL/data_production_220126/{era}/{region}_region/QCD/"
+
+categories:
+  determination:
+    baseline: "VBF_jet_inclusive_jec_Nominal_dijet_dphi < 1.5"
+  validation:
+    baseline: "VBF_jet_inclusive_jec_Nominal_dijet_dphi > 1.5 & VBF_jet_inclusive_jec_Nominal_dijet_dphi < 2.5"
+
+selections:
+  data_iso:
+    condition: "QCD_CR_jec_Nominal_recoil_min_dphi_jets > 0.5 & {baseline}"
+
+  data_aiso:
+    condition: "QCD_CR_jec_Nominal_recoil_min_dphi_jets < 0.5 & {baseline}"
+
+  mc_iso:
+    condition: "QCD_CR_jec_Nominal_recoil_min_dphi_jets > 0.5 & {baseline}"
+
+  mc_aiso:
+    condition: "QCD_CR_jec_Nominal_recoil_min_dphi_jets < 0.5 & {baseline}"
+
+  mc_iso_neg:
+    condition: "(QCD_CR_jec_Nominal_recoil_min_dphi_jets > 0.5) & (calc_weight < 0.0) & {baseline}"
+
+  mc_aiso_neg:
+    condition: "(QCD_CR_jec_Nominal_recoil_min_dphi_jets < 0.5) & (calc_weight < 0.0) & {baseline}"

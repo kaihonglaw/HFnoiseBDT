@@ -1,0 +1,90 @@
+era:
+  Run3_2023:
+    data_iso_file: ""
+    data_aiso_file: ""
+    mc_iso_file: "/vols/cms/khl216/hinvisible_QCD_reweighting/REAL/data_production_041225/Run3_2023/determination_region/QCD/mc_iso.parquet"
+    mc_aiso_file: "/vols/cms/khl216/hinvisible_QCD_reweighting/REAL/data_production_041225/Run3_2023/determination_region/QCD/mc_aiso.parquet"
+  Run3_2023BPix:
+    data_iso_file: ""
+    data_aiso_file: ""
+    mc_iso_file: "/vols/cms/khl216/hinvisible_QCD_reweighting/REAL/data_production_041225/Run3_2023BPix/determination_region/QCD/mc_iso.parquet"
+    mc_aiso_file: "/vols/cms/khl216/hinvisible_QCD_reweighting/REAL/data_production_041225/Run3_2023BPix/determination_region/QCD/mc_aiso.parquet"
+  Run3_2022:
+    data_iso_file: ""
+    data_aiso_file: ""
+    mc_iso_file: "/vols/cms/khl216/hinvisible_QCD_reweighting/REAL/data_production_041225/Run3_2022/determination_region/QCD/mc_iso.parquet"
+    mc_aiso_file: "/vols/cms/khl216/hinvisible_QCD_reweighting/REAL/data_production_041225/Run3_2022/determination_region/QCD/mc_aiso.parquet"
+  Run3_2022EE:
+    data_iso_file: ""
+    data_aiso_file: ""
+    mc_iso_file: "/vols/cms/khl216/hinvisible_QCD_reweighting/REAL/data_production_041225/Run3_2022EE/determination_region/QCD/mc_iso.parquet"
+    mc_aiso_file: "/vols/cms/khl216/hinvisible_QCD_reweighting/REAL/data_production_041225/Run3_2022EE/determination_region/QCD/mc_aiso.parquet"
+output_dir: "/vols/cms/khl216/hinvisible_QCD_reweighting/REAL/outputs/051225_all_eras_weights_less_than_2_without_dijet_vars/QCD/"
+
+training:
+  global_variables:
+    - "ncleaned_central_jec_Nominal_Jet"
+    - "ncleaned_inclusive_jec_Nominal_Jet"
+    - "QCD_CR_jec_Nominal_rel_diff_calo_met_met"
+    - "QCD_CR_jec_Nominal_recoil_pt"
+    - "QCD_CR_jec_Nominal_recoil_phi"
+    - "VBF_jet_inclusive_jec_Nominal_Jet_1_pt"
+    - "VBF_jet_inclusive_jec_Nominal_Jet_1_eta"
+    - "VBF_jet_inclusive_jec_Nominal_Jet_1_phi"
+    - "VBF_jet_inclusive_jec_Nominal_Jet_2_pt"
+    - "VBF_jet_inclusive_jec_Nominal_Jet_2_eta"
+    - "VBF_jet_inclusive_jec_Nominal_Jet_2_phi"
+    - "QCD_CR_jec_Nominal_recoil_min_dphi_jets"
+    - "VBF_jet_inclusive_jec_Nominal_dijet_mass"
+    - "VBF_jet_inclusive_jec_Nominal_dijet_deta"
+    - "VBF_jet_inclusive_jec_Nominal_dijet_dphi"
+    - "cleaned_inclusive_jec_Nominal_Jet_phi_1"
+    - "cleaned_inclusive_jec_Nominal_Jet_phi_2"
+    - "cleaned_inclusive_jec_Nominal_Jet_phi_3"
+    - "cleaned_inclusive_jec_Nominal_Jet_phi_4"
+    - "cleaned_inclusive_jec_Nominal_Jet_pt_1"
+    - "cleaned_inclusive_jec_Nominal_Jet_pt_2"
+    - "cleaned_inclusive_jec_Nominal_Jet_pt_3"
+    - "cleaned_inclusive_jec_Nominal_Jet_pt_4"
+    - "cleaned_inclusive_jec_Nominal_Jet_eta_1"
+    - "cleaned_inclusive_jec_Nominal_Jet_eta_2"
+    - "cleaned_inclusive_jec_Nominal_Jet_eta_3"
+    - "cleaned_inclusive_jec_Nominal_Jet_eta_4"
+    - "cleaned_inclusive_jec_Nominal_Jet_mass_1"
+    - "cleaned_inclusive_jec_Nominal_Jet_mass_2"
+    - "cleaned_inclusive_jec_Nominal_Jet_mass_3"
+    - "cleaned_inclusive_jec_Nominal_Jet_mass_4"
+    - "cleaned_inclusive_jec_Nominal_Jet_area_1"
+    - "cleaned_inclusive_jec_Nominal_Jet_area_2"
+    - "cleaned_inclusive_jec_Nominal_Jet_area_3"
+    - "cleaned_inclusive_jec_Nominal_Jet_area_4"
+    - "cleaned_inclusive_jec_Nominal_Jet_hadronFlavour_1"
+    - "cleaned_inclusive_jec_Nominal_Jet_hadronFlavour_2"
+    - "cleaned_inclusive_jec_Nominal_Jet_hadronFlavour_3"
+    - "cleaned_inclusive_jec_Nominal_Jet_hadronFlavour_4"
+    - "cleaned_inclusive_jec_Nominal_Jet_chHEF_1"
+    - "cleaned_inclusive_jec_Nominal_Jet_chHEF_2"
+    - "cleaned_inclusive_jec_Nominal_Jet_chHEF_3"
+    - "cleaned_inclusive_jec_Nominal_Jet_chHEF_4"
+    - "cleaned_inclusive_jec_Nominal_Jet_neHEF_1"
+    - "cleaned_inclusive_jec_Nominal_Jet_neHEF_2"
+    - "cleaned_inclusive_jec_Nominal_Jet_neHEF_3"
+    - "cleaned_inclusive_jec_Nominal_Jet_neHEF_4"
+    - "cleaned_inclusive_jec_Nominal_Jet_chEmEF_1"
+    - "cleaned_inclusive_jec_Nominal_Jet_chEmEF_2"
+    - "cleaned_inclusive_jec_Nominal_Jet_chEmEF_3"
+    - "cleaned_inclusive_jec_Nominal_Jet_chEmEF_4"
+
+
+hyperparameters:
+  max_depth: [3, 10]
+  learning_rate: [0.01, 0.3]
+  subsample: [0.5, 1.0]
+  colsample_bytree: [0.5, 1.0]
+  min_child_weight: [1, 10]
+  reg_alpha: [1e-8, 1.0]
+  reg_lambda: [1e-8, 1.0]
+  n_trials: 1
+  n_jobs: 3
+  early_stopping_rounds: 20
+  num_boost_round: 10000

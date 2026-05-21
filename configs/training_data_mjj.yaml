@@ -1,0 +1,23 @@
+era:
+  Run3_2024:
+    mc_iso_file: "/vols/cms/khl216/hinvisible_QCD_reweighting/REAL/data_production_310326_data/Run3_2024/determination_region/QCD/data_iso.parquet"
+    mc_aiso_file: "/vols/cms/khl216/hinvisible_QCD_reweighting/REAL/data_production_310326_data/Run3_2024/determination_region/QCD/data_aiso_sliced.parquet"
+output_dir: "/vols/cms/khl216/hinvisible_QCD_reweighting/REAL/outputs/310326_2024_low_MET_region_data_mjj/QCD/"
+
+training:
+  global_variables:
+    - "VBF_jet_inclusive_jec_Nominal_dijet_mass"
+    - "VBF_jet_inclusive_jec_Nominal_Jet_1_pt"
+
+hyperparameters:
+  max_depth: [3, 10]
+  learning_rate: [0.01, 0.3]
+  subsample: [0.5, 1.0]
+  colsample_bytree: [0.5, 1.0]
+  min_child_weight: [1, 10]
+  reg_alpha: [1e-8, 1.0]
+  reg_lambda: [1e-8, 1.0]
+  n_trials: 50
+  n_jobs: 3
+  early_stopping_rounds: 20
+  num_boost_round: 10000

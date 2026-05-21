@@ -1,0 +1,38 @@
+input_folder: "/vols/cms/khl216/hinvisible_HF_noise_jet_classifier/HFnoiseBDT/data_production_280426/{era}/HFnoise/"
+input_files:
+  mc: "JetMET_{era}.parquet"
+  data: "EGamma_{era}.parquet"
+output_dir: "/vols/cms/khl216/hinvisible_HF_noise_jet_classifier/HFnoiseBDT/data_production_280426/{era}/{region}_region/HFnoise/"
+
+categories:
+  determination:
+    baseline: "lumiMask_selection & Noise_filter_selection & DetectorMitigation_selection"
+  validation:
+    baseline: ""
+
+selections:
+  data_iso:
+    condition: >
+      {baseline} & SinglePhoton_trigger_selection & loose_not_tight_Muon_exact_count_0_selection & veto_not_tight_Electron_exact_count_0_selection & 
+      tight_Muon_exact_count_0_selection & tight_Electron_exact_count_0_selection & 
+      loose_Tau_exact_count_0_selection &
+      pt_balance_cleaned_tight_Photon_selection & MET_physics_enriched_recoil_selection & min_1_hf_jet_selection
+
+  data_aiso:
+    condition: "False"
+
+  mc_iso:
+    condition: "False"
+
+  mc_aiso:
+    condition: >
+      {baseline} & MET_trigger_selection & loose_not_tight_Muon_exact_count_0_selection & veto_not_tight_Electron_exact_count_0_selection & 
+      loose_not_tight_Photon_exact_count_0_selection & tight_Muon_exact_count_0_selection & tight_Electron_exact_count_0_selection & 
+      tight_Photon_exact_count_0_selection & loose_Tau_exact_count_0_selection &
+      MET_noise_enriched_recoil_selection & veto_extra_jets_selection & exact_1_hf_jet_selection
+
+  mc_iso_neg:
+    condition: "False"
+
+  mc_aiso_neg:
+    condition: "False"

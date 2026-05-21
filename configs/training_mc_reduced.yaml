@@ -1,0 +1,30 @@
+era:
+  Run3_2023:
+    data_iso_file: ""
+    data_aiso_file: ""
+    mc_iso_file: "/vols/cms/khl216/hinvisible_HF_noise_jet_classifier/HFnoiseBDT/data_production_280426/Run3_2023/determination_region/HF_noise/EGamma.parquet"
+    mc_aiso_file: "/vols/cms/khl216/hinvisible_HF_noise_jet_classifier/HFnoiseBDT/data_production_280426/Run3_2023/determination_region/HF_noise/JetMET.parquet"
+output_dir: "/vols/cms/khl216/hinvisible_HF_noise_jet_classifier/HFnoiseBDT/outputs/280426/HFnoise_Run3_2023_reduced_features_new/"
+
+training:
+  jet_variables:
+    - "cleaned_HF_Jet_eta"
+    - "cleaned_HF_Jet_pt"
+    - "cleaned_HF_Jet_hfadjacentEtaStripsSize"
+    - "cleaned_HF_Jet_hfcentralEtaStripSize"
+    - "cleaned_HF_Jet_hfsigmaEtaEta"
+    - "cleaned_HF_Jet_hfsigmaPhiPhi"
+
+
+hyperparameters:
+  max_depth: [3, 10]
+  learning_rate: [0.01, 0.3]
+  subsample: [0.5, 1.0]
+  colsample_bytree: [0.5, 1.0]
+  min_child_weight: [1, 10]
+  reg_alpha: [1e-8, 1.0]
+  reg_lambda: [1e-8, 1.0]
+  n_trials: 50
+  n_jobs: 3
+  early_stopping_rounds: 20
+  num_boost_round: 10000

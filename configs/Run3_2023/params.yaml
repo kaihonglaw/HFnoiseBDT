@@ -1,0 +1,45 @@
+QCD-4Jets_HT-40to70_TuneCP5_13p6TeV_madgraphMLM-pythia8:
+  eff: 4.215115523817472e+16
+  filter_efficiency: 1.0
+  xs: 1.0
+QCD-4Jets_HT-70to100_TuneCP5_13p6TeV_madgraphMLM-pythia8:
+  eff: 1.2161003606048768e+16
+  filter_efficiency: 1.0
+  xs: 1.0
+QCD-4Jets_HT-100to200_TuneCP5_13p6TeV_madgraphMLM-pythia8:
+  eff: 6460816365748224.0
+  filter_efficiency: 1.0
+  xs: 1.0
+QCD-4Jets_HT-200to400_TuneCP5_13p6TeV_madgraphMLM-pythia8:
+  eff: 638754165276672.0
+  filter_efficiency: 1.0
+  xs: 1.0
+QCD-4Jets_HT-400to600_TuneCP5_13p6TeV_madgraphMLM-pythia8:
+  eff: 38186347386368.0
+  filter_efficiency: 1.0
+  xs: 1.0
+QCD-4Jets_HT-600to800_TuneCP5_13p6TeV_madgraphMLM-pythia8:
+  eff: 5566138936224.0
+  filter_efficiency: 1.0
+  xs: 1.0
+QCD-4Jets_HT-800to1000_TuneCP5_13p6TeV_madgraphMLM-pythia8:
+  eff: 1433817426712.0
+  filter_efficiency: 1.0
+  xs: 1.0
+QCD-4Jets_HT-1000to1200_TuneCP5_13p6TeV_madgraphMLM-pythia8:
+  eff: 368614610294.0
+  filter_efficiency: 1.0
+  xs: 1.0
+QCD-4Jets_HT-1200to1500_TuneCP5_13p6TeV_madgraphMLM-pythia8:
+  eff: 203983065914.5
+  filter_efficiency: 1.0
+  xs: 1.0
+QCD-4Jets_HT-1500to2000_TuneCP5_13p6TeV_madgraphMLM-pythia8:
+  eff: 66325394405.5
+  filter_efficiency: 1.0
+  xs: 1.0
+QCD-4Jets_HT-2000_TuneCP5_13p6TeV_madgraphMLM-pythia8:
+  eff: 14810593636.8125
+  filter_efficiency: 1.0
+  xs: 1.0
+
